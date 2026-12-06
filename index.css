@@ -1,0 +1,1940 @@
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 140px;
+    /* 고정 헤더 높이(120px) + 여유 20px */
+}
+
+body {
+    background-color: #000;
+}
+
+.container {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5.2vw, 100px);
+}
+
+/* =========================================
+   Header 섹션 (1920px 기준 4의 배수 + clamp)
+========================================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(80px, 6.25vw, 120px);
+    /* 1920px 기준 120px */
+    background-color: #000;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.header-inner {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 좌측 메뉴 */
+.menu ul {
+    color: #FFF;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5.2vw, 100px);
+    /* 1920px 기준 100px */
+}
+
+.menu li {
+    font-size: clamp(20px, 2.08vw, 40px);
+    /* ★ 요청하신 40px */
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+}
+
+.menu a {
+    display: inline-block;
+    color: #FFF;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.menu a:hover {
+    color: #334FA1;
+    transform: scale(1.02);
+}
+
+/* 정가운데 로고 */
+.logo-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    width: auto;
+    height: clamp(52px, 5.4vw, 112px);
+    /* 헤더 높이(120px) 안쪽에 여유 있게 들어오는 4의 배수 높이 */
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* 우측 아이콘 묶음 */
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 1.87vw, 36px);
+    /* 1920px 기준 36px */
+}
+
+.icon a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(24px, 2.08vw, 40px);
+    /* 1920px 기준 40px */
+    height: clamp(24px, 2.08vw, 40px);
+    flex-shrink: 0;
+    color: #FFF;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon a:hover {
+    color: #334FA1;
+    transform: scale(1.1);
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* =========================================
+   Mainboard 섹션 (1920px 기준 4의 배수 + clamp)
+========================================= */
+.mainboard {
+    position: relative;
+    width: 100%;
+    padding-top: clamp(80px, 6.25vw, 120px);
+    margin-bottom: 0;
+}
+
+.mainimage {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.mainbox {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 2.5vw, 48px);
+    /* 1920px 기준 48px */
+    text-align: left;
+    z-index: 10;
+}
+
+.top-row {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 5.2vw, 100px);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.mainboard h1 {
+    color: #FFF;
+    font-size: clamp(56px, 8.3vw, 120px);
+    /* ★ 요청하신 160px */
+    font-style: normal;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+}
+
+.mainboard h2 {
+    color: #334FA1;
+    font-size: clamp(28px, 4.16vw, 80px);
+    /* ★ 요청하신 80px */
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.055em;
+    margin-bottom: clamp(8px, 0.83vw, 16px);
+    /* 1920px 기준 16px */
+    white-space: nowrap;
+}
+
+.btn {
+    background: #334FA1;
+    color: #FFF;
+    width: clamp(160px, 15.62vw, 300px);
+    /* 1920px 기준 300px */
+    height: clamp(56px, 5.62vw, 108px);
+    /* 1920px 기준 108px */
+    border-radius: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #FFF;
+    color: #334FA1;
+    transform: translateY(-4px);
+}
+
+.btn h3 {
+    font-size: clamp(20px, 2.08vw, 40px);
+    /* ★ 요청하신 40px */
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+/* 아랫줄: 파란색 인용구 박스 */
+.downbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: linear-gradient(180deg, #334FA1 0%, #000000 100%);
+    color: #FFF;
+    padding: clamp(32px, 3.12vw, 60px) clamp(24px, 5.2vw, 100px);
+    /* 1920px 기준 60px 100px */
+    text-align: center;
+}
+
+.downbox .jp {
+    color: #000;
+    font-size: clamp(22px, 2.29vw, 44px);
+    /* ★ 요청하신 44px */
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.4;
+    margin-bottom: clamp(12px, 0.83vw, 16px);
+    /* 1920px 기준 16px */
+}
+
+.downbox .ko {
+    color: #FFF;
+    font-size: clamp(16px, 1.66vw, 32px);
+    /* ★ 요청하신 32px */
+    font-weight: 200;
+    letter-spacing: -1.5px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.downbox .mc {
+    color: #FFF;
+    font-size: clamp(16px, 1.66vw, 32px);
+    /* ★ 요청하신 32px */
+    font-weight: 200;
+    letter-spacing: -1.5px;
+    line-height: 1.3;
+}
+
+/* =========================================
+   Lineup 섹션 (1920px 기준 4의 배수 + clamp)
+========================================= */
+.lineup-section {
+    position: relative;
+    width: 100%;
+    background-color: #000;
+    padding-top: 0;
+    padding-bottom: clamp(48px, 4.16vw, 80px);
+    /* 1920px 기준 80px */
+}
+
+/* 2. 사진 바깥 헤드라인 & 양옆 선 (535px x 3px) */
+.lineup-title {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3.12vw, 60px);
+    /* 1920px 기준 60px */
+
+    color: #FFF;
+    font-size: clamp(24px, 2.5vw, 48px);
+    /* 1920px 기준 48px */
+    font-weight: 700;
+    white-space: nowrap;
+    margin-bottom: clamp(32px, 3.12vw, 60px);
+    /* 1920px 기준 60px */
+}
+
+.lineup-title::before,
+.lineup-title::after {
+    content: "";
+    width: clamp(80px, 27.86vw, 535px);
+    height: 2px;
+    background-color: #FFF;
+}
+
+/* 3. 사진 5장과 멤버 텍스트가 겹쳐지는 영역 */
+.lineup-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(600px, 56.25vw, 1080px);
+    /* 1920px 기준 1080px */
+    overflow: hidden;
+}
+
+/* 4. 이미지 5장 겹치기 */
+.lineup {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.lineup img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.lineup img.default {
+    opacity: 1;
+}
+
+.lineup-section:has(.btn-taka:hover) .default,
+.lineup-section:has(.btn-toru:hover) .default,
+.lineup-section:has(.btn-ryota:hover) .default,
+.lineup-section:has(.btn-tomoya:hover) .default {
+    opacity: 0;
+}
+
+.lineup-section:has(.btn-taka:hover) .taka {
+    opacity: 1;
+}
+
+.lineup-section:has(.btn-toru:hover) .toru {
+    opacity: 1;
+}
+
+.lineup-section:has(.btn-ryota:hover) .ryota {
+    opacity: 1;
+}
+
+.lineup-section:has(.btn-tomoya:hover) .tomoya {
+    opacity: 1;
+}
+
+/* 5. 위쪽 텍스트 레이아웃 */
+.lineup-text {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.lineup-body {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: clamp(48px, 5.2vw, 100px);
+    /* 1920px 기준 100px */
+    padding-bottom: clamp(40px, 4.16vw, 80px);
+    /* 1920px 기준 80px */
+}
+
+/* 밴드 이름: 100px 통일 */
+.member-box h3 {
+    color: #FFF;
+    font-size: clamp(60px, 6vw, 120px);
+    /* ★ 요청하신 100px */
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin-bottom: clamp(40px, 4.16vw, 80px);
+    /* 1920px 기준 80px */
+}
+
+.member-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 2.08vw, 40px);
+    /* 기존 20px -> 40px로 확대 */
+}
+
+.member-box li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #FFF;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* 멤버 이름: 100px 통일 */
+.member-box .name {
+    font-size: clamp(44px, 5.2vw, 100px);
+    /* ★ 요청하신 100px */
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+/* 호버 시 역할명: 40px 통일 */
+.member-box .role {
+    font-size: clamp(20px, 2.08vw, 40px);
+    /* ★ 요청하신 40px */
+    font-weight: 600;
+    color: #334FA1;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease;
+}
+
+.member-box li:hover {
+    color: #334FA1;
+    transform: translateX(clamp(20px, 3.12vw, 60px));
+    /* 1920px 기준 60px */
+}
+
+.member-box li:hover .role {
+    opacity: 1;
+}
+
+/* 우측 하단 뮤직박스 */
+.music-box {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: #FFF;
+}
+
+/* 앨범명: 40px 통일 */
+.album-name {
+    color: #334FA1;
+    font-size: clamp(20px, 2.08vw, 40px);
+    /* ★ 요청하신 40px */
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+.track-name {
+    font-size: clamp(16px, 1.45vw, 28px);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.custom-audio {
+    width: clamp(220px, 17.7vw, 340px);
+    /* 1920px 기준 340px */
+    height: 40px;
+    border-radius: 50px;
+    color-scheme: dark;
+    opacity: 0.9;
+    margin-bottom: 12px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.custom-audio:hover {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* 링크: 20px */
+.mv-link {
+    display: inline-block;
+    color: #334FA1;
+    font-size: clamp(14px, 1.04vw, 20px);
+    /* ★ 요청하신 20px */
+    font-weight: 600;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.mv-link:hover {
+    color: #FFF;
+}
+
+/* =========================================
+   Tracklist 섹션 (1920px 기준 4의 배수 + 원본 비율 통일)
+========================================= */
+.tracklist-section {
+    width: 100%;
+    background-color: #000;
+    padding: clamp(80px, 8.33vw, 160px) 0;
+    color: #FFF;
+}
+
+/* 1. 상단 양옆 선 헤드라인 */
+.section-title {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3.12vw, 60px);
+    color: #FFF;
+    font-size: clamp(24px, 2.5vw, 48px);
+    font-weight: 700;
+    white-space: nowrap;
+    margin-bottom: clamp(40px, 4.16vw, 80px);
+}
+
+.section-title::before,
+.section-title::after {
+    content: "";
+    width: clamp(80px, 27.86vw, 535px);
+    height: 2px;
+    background-color: #FFF;
+}
+
+/* 2. 라디오 버튼 숨김 */
+.tab-radio {
+    display: none;
+}
+
+.album-tabs {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 1.66vw, 32px);
+    margin-bottom: clamp(40px, 4.16vw, 80px);
+}
+
+.tab-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(16px, 1.66vw, 32px);
+}
+
+/* 맨 위 2줄 앨범명: 24px (4의 배수 + 기존 비율 유지) */
+.tab-label {
+    font-size: clamp(16px, 1.25vw, 24px);
+    font-weight: 700;
+    color: #FFF;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-label:hover {
+    color: var(--theme-color, #334FA1);
+}
+
+#tab-detox:checked~.album-tabs .tab-row .label-detox,
+#tab-luxury:checked~.album-tabs .tab-row .label-luxury,
+#tab-storm:checked~.album-tabs .tab-row .label-storm,
+#tab-ambitions:checked~.album-tabs .tab-row .label-ambitions,
+#tab-35xxxv:checked~.album-tabs .tab-row .label-35xxxv,
+#tab-jinsei:checked~.album-tabs .tab-row .label-jinsei,
+#tab-zankyo:checked~.album-tabs .tab-row .label-zankyo,
+#tab-niche:checked~.album-tabs .tab-row .label-niche,
+#tab-kanjo:checked~.album-tabs .tab-row .label-kanjo,
+#tab-beam:checked~.album-tabs .tab-row .label-beam,
+#tab-zeitaku:checked~.album-tabs .tab-row .label-zeitaku {
+    color: var(--theme-color, #334FA1);
+}
+
+/* 앨범별 테마 컬러 */
+.label-luxury,
+#tab-luxury:checked~.album-contents .panel-luxury {
+    --theme-color: #C4392A;
+}
+
+.label-storm,
+#tab-storm:checked~.album-contents .panel-storm {
+    --theme-color: #68A2E2;
+}
+
+.label-ambitions,
+#tab-ambitions:checked~.album-contents .panel-ambitions {
+    --theme-color: #FAE83E;
+}
+
+.label-35xxxv,
+#tab-35xxxv:checked~.album-contents .panel-35xxxv {
+    --theme-color: #C00515;
+}
+
+.label-jinsei,
+#tab-jinsei:checked~.album-contents .panel-jinsei {
+    --theme-color: #848FBC;
+}
+
+.label-zankyo,
+#tab-zankyo:checked~.album-contents .panel-zankyo {
+    --theme-color: #E9661A;
+}
+
+.label-niche,
+#tab-niche:checked~.album-contents .panel-niche {
+    --theme-color: #A4A4A4;
+}
+
+.label-kanjo,
+#tab-kanjo:checked~.album-contents .panel-kanjo {
+    --theme-color: #B1194C;
+}
+
+.label-beam,
+#tab-beam:checked~.album-contents .panel-beam {
+    --theme-color: #E9B05F;
+}
+
+.label-zeitaku,
+#tab-zeitaku:checked~.album-contents .panel-zeitaku {
+    --theme-color: #D5CDAE;
+}
+
+.album-panel {
+    display: none;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: clamp(32px, 4.58vw, 88px);
+}
+
+#tab-detox:checked~.album-contents .panel-detox,
+#tab-luxury:checked~.album-contents .panel-luxury,
+#tab-storm:checked~.album-contents .panel-storm,
+#tab-ambitions:checked~.album-contents .panel-ambitions,
+#tab-35xxxv:checked~.album-contents .panel-35xxxv,
+#tab-jinsei:checked~.album-contents .panel-jinsei,
+#tab-zankyo:checked~.album-contents .panel-zankyo,
+#tab-niche:checked~.album-contents .panel-niche,
+#tab-kanjo:checked~.album-contents .panel-kanjo,
+#tab-beam:checked~.album-contents .panel-beam,
+#tab-zeitaku:checked~.album-contents .panel-zeitaku {
+    color: var(--theme-color, #334FA1);
+    display: flex;
+}
+
+/* 5. 좌측 앨범 커버 이미지 */
+.album-cover {
+    width: 48%;
+    max-width: 760px;
+    flex-shrink: 0;
+}
+
+.album-cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+/* 6. 우측 발매일 + 앨범명 + 스트리밍 아이콘 */
+.album-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(20px, 2.08vw, 40px);
+}
+
+/* 발매일: 20px */
+.release-date {
+    font-size: clamp(14px, 1.04vw, 20px);
+    color: #FFF;
+    margin-bottom: 4px;
+}
+
+/* 눌렀을 때 앨범명: 80px */
+.selected-album-title {
+    color: var(--theme-color, #334FA1);
+    font-size: clamp(36px, 4.16vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.stream-icons {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.25vw, 24px);
+}
+
+.stream-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(24px, 1.87vw, 36px);
+    height: clamp(24px, 1.87vw, 36px);
+    color: #FFF;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.stream-icons a:hover {
+    color: var(--theme-color, #334FA1);
+    transform: scale(1.1);
+}
+
+.stream-icons svg {
+    width: 80%;
+    height: 80%;
+    display: block;
+}
+
+/* 7. 수록곡 리스트 */
+.song-list {
+    list-style: none;
+    flex: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(11, auto);
+    align-content: space-between;
+    column-gap: clamp(24px, 3.54vw, 68px);
+    position: relative;
+}
+
+/* 트랙들: 28px (4의 배수 + 원본 비율 유지) */
+.song-list li {
+    font-size: clamp(16px, 1.45vw, 28px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #FFF;
+    display: flex;
+    align-items: baseline;
+}
+
+.song-list li span {
+    display: inline-block;
+    width: clamp(28px, 2.29vw, 44px);
+    flex-shrink: 0;
+    color: #FFF;
+}
+
+.song-list .star {
+    font-style: normal;
+    color: var(--theme-color, #334FA1);
+    margin-left: 4px;
+}
+
+/* =========================================
+   The History 섹션 (1920px 기준 4의 배수 + 기존 폰트 크기 통일)
+========================================= */
+.history-section {
+    width: 100%;
+    background-color: #000;
+    color: #FFF;
+    padding: clamp(80px, 8.33vw, 160px) 0;
+}
+
+/* 섹션 부제목: 20px 통일 */
+.history-desc {
+    text-align: center;
+    font-size: clamp(14px, 1.04vw, 20px);
+    color: #AAA;
+    margin-top: clamp(-20px, -8vw, -80px);
+    margin-bottom: clamp(60px, 6.25vw, 120px);
+}
+
+/* 영문 시대 소제목 (THE BEGINNING 등): 48px 통일 */
+.era-title {
+    font-size: clamp(28px, 2.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #334FA1;
+    margin-bottom: clamp(12px, 0.83vw, 16px);
+    line-height: 1.1;
+}
+
+.era-title.right {
+    text-align: right;
+}
+
+.era-title.middle {
+    text-align: center;
+}
+
+/* 사진 하단 출처 캡션: 16px 통일 */
+.photo-caption {
+    display: block;
+    font-size: clamp(12px, 0.83vw, 16px);
+    color: #777;
+    margin-top: clamp(8px, 0.62vw, 12px);
+}
+
+.photo-caption.center {
+    text-align: center;
+}
+
+.photo-caption.right {
+    text-align: right;
+}
+
+/* 1, 3, 5구역 공통 행 구조 */
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: clamp(40px, 5vw, 96px);
+}
+
+/* 큰 단체 사진 영역 (1920px 기준 720px x 480px 비율) */
+.big-photo {
+    width: 42%;
+    max-width: 720px;
+    flex-shrink: 0;
+}
+
+.big-photo img {
+    width: 100%;
+    height: clamp(280px, 25vw, 480px);
+    object-fit: cover;
+    display: block;
+}
+
+/* 본문 설명 텍스트 영역 */
+.history-text-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(40px, 3.33vw, 64px);
+    padding-bottom: clamp(20px, 1.66vw, 32px);
+}
+
+/* 본문 텍스트: 24px 통일 */
+.history-row h3 {
+    font-size: clamp(20px, 1.25vw, 28px);
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: -0.02em;
+    color: #FFF;
+}
+
+/* 5구역: BEYOND THE LIMITS 우측 정렬 + 사진 아랫선 맞춤 */
+.history-row.beyond-type .history-text-box {
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: right;
+    gap: clamp(24px, 2.08vw, 40px);
+}
+
+/* 3구역: BREAKTHROUGH (가운데 사진 + 양옆 오디오 카드) */
+.history-row.center-type {
+    margin: 0;
+    align-items: center;
+    gap: clamp(24px, 2.08vw, 40px);
+}
+
+.history-row.center-type .big-photo {
+    width: 32%;
+    max-width: 540px;
+}
+
+.history-row.center-type .big-photo img {
+    height: clamp(320px, 29.16vw, 560px);
+}
+
+.history-row.center-type .big-photo h3 {
+    margin-top: clamp(16px, 1.25vw, 24px);
+    text-align: center;
+}
+
+.side-audio {
+    flex: 1 1 0%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    padding-bottom: clamp(80px, 8.33vw, 160px);
+}
+
+.history-row.center-type .side-audio:last-child {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.history-row.center-type .side-audio:last-child .music-box {
+    align-self: flex-end;
+}
+
+.side-audio .mini-cover {
+    width: clamp(100px, 8.33vw, 160px);
+    height: clamp(100px, 8.33vw, 160px);
+}
+
+.side-audio .custom-audio {
+    width: clamp(180px, 13.5vw, 260px);
+}
+
+/* 2, 4구역: 중간 3장 사진 띠 */
+.photo-strip-wrap {
+    margin: clamp(64px, 6.25vw, 120px) 0;
+}
+
+.photo-3-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(12px, 0.83vw, 16px);
+}
+
+.photo-3-grid img {
+    width: calc((100% - 32px) / 3);
+    height: clamp(200px, 18.75vw, 360px);
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================
+   미니 오디오 카드 & 앨범별 컬러
+========================================= */
+.history-section .music-box {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: clamp(16px, 1.25vw, 24px);
+}
+
+.history-section .music-box.reverse {
+    flex-direction: row-reverse;
+}
+
+.history-row.beyond-type .music-box {
+    align-self: flex-end;
+}
+
+.mini-cover {
+    width: clamp(110px, 8.33vw, 160px);
+    height: clamp(110px, 8.33vw, 160px);
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+/* 뮤직박스 앨범명: 40px 통일 */
+.music-info .album-name {
+    color: var(--theme-color, #334FA1);
+    font-size: clamp(20px, 2.08vw, 40px);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.music-info .star {
+    font-style: normal;
+    color: var(--theme-color, #334FA1);
+}
+
+/* 앨범별 테마 컬러 변수 */
+.theme-niche {
+    --theme-color: #A4A4A4;
+}
+
+.theme-jinsei {
+    --theme-color: #848FBC;
+}
+
+.theme-ambitions {
+    --theme-color: #FAE83E;
+}
+
+.theme-detox {
+    --theme-color: #334FA1;
+}
+
+/* =========================================
+   Message 섹션 (1920px 기준 4의 배수 + clamp)
+========================================= */
+.message-section {
+    width: 100%;
+    background-color: #000;
+    color: #FFF;
+    padding-top: clamp(80px, 8.33vw, 160px);
+    /* 다른 섹션들과 상단 여백(160px) 통일 */
+}
+
+/* 이미지 + 텍스트 기준 박스: 고정 height 제거해 이미지 원본 비율 유지 */
+.message-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.message-bg {
+    width: 100%;
+    height: auto;
+    /* 100% -> auto 로 변경해 사진이 절대 찌그러지지 않음 */
+    display: block;
+}
+
+/* 이미지 위에 얹어지는 전체 텍스트 구역 */
+.message-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: clamp(48px, 4.58vw, 88px) clamp(24px, 5.2vw, 100px);
+    /* 1920px 기준 88px 100px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* 1. 위쪽 회색 멘트 + 파란색 큰따옴표 구역 */
+.message-quote-box {
+    width: clamp(320px, 39.58vw, 760px);
+    /* 1920px 기준 760px */
+    text-align: center;
+    margin-bottom: clamp(24px, 2.29vw, 44px);
+    /* 1920px 기준 44px */
+}
+
+.quote-mark {
+    display: block;
+    font-size: clamp(24px, 2.08vw, 40px);
+    /* 40px 통일 */
+    font-weight: 800;
+    color: #334FA1;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.quote-mark:last-child {
+    margin-top: clamp(16px, 1.45vw, 28px);
+    /* 1920px 기준 28px */
+    margin-bottom: 0;
+}
+
+/* 회색 멘트: 24px 통일 */
+.message-quote-box h3 {
+    font-size: clamp(20px, 1.25vw, 24px);
+    font-weight: 400;
+    line-height: 2;
+    color: #A4A4A4;
+    letter-spacing: -0.02em;
+}
+
+/* 2. 강조 흰색 메인 문구: 48px 통일 + 동일한 760px 폭 안에서 중앙 정렬 */
+.message-overlay h1 {
+    width: clamp(320px, 39.58vw, 760px);
+    text-align: center;
+    font-size: clamp(22px, 2.5vw, 48px);
+    /* 48px 통일 */
+    font-weight: 800;
+    color: #FFF;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(16px, 1.45vw, 28px);
+    /* 1920px 기준 28px */
+    white-space: nowrap;
+}
+
+/* 3. 하단 투어 MC 출처 문구: 20px 통일 + 동일한 760px 폭 안에서 중앙 정렬 */
+.message-overlay h4 {
+    width: clamp(320px, 39.58vw, 760px);
+    text-align: center;
+    font-size: clamp(14px, 1.04vw, 20px);
+    /* 20px 통일 */
+    font-weight: 400;
+    color: #CCC;
+}
+
+/* =========================================
+   Footer 섹션 (1920px 기준 4의 배수 + clamp)
+========================================= */
+.footer-section {
+    width: 100%;
+    background: linear-gradient(180deg, #000000 0%, #16234B 45%, #334FA1 100%);
+    color: #FFF;
+    padding-top: clamp(140px, 15.62vw, 300px);
+    /* 1920px 기준 300px */
+    padding-bottom: clamp(60px, 5.2vw, 100px);
+    /* 1920px 기준 100px */
+    text-align: center;
+}
+
+/* 가운데 가사 영역 */
+.footer-lyrics {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: clamp(80px, 7.91vw, 152px);
+    /* 1920px 기준 152px (4의 배수) */
+}
+
+/* 앞 3줄 가사: 마지막 문장보다 4px 작게(28px) + 두께 살짝 낮춤(500) */
+.lyric-line {
+    font-size: clamp(18px, 1.45vw, 28px);
+    line-height: 2em;
+    /* ★ 32px - 4px = 28px */
+    font-weight: 300;
+    /* ★ 두께 한 단계 낮춤 */
+    letter-spacing: -0.02em;
+    color: #FFF;
+    margin-bottom: clamp(44px, 4.37vw, 84px);
+    /* 1920px 기준 84px (4의 배수) */
+}
+
+/* 말줄임표(...): 28px + 두께 500 통일 */
+.lyric-dots {
+    font-size: clamp(18px, 1.45vw, 28px);
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #FFF;
+    margin-bottom: clamp(44px, 4.37vw, 84px);
+}
+
+/* 마지막 한마디("So I will fight for myself!"): 32px + 굵게(700) 강조 */
+.footer-lyrics .lyric-line:last-of-type {
+    font-size: clamp(20px, 2vw, 40px);
+    /* ★ 본래 32px 강조 */
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 16px;
+    /* 14px -> 16px (4의 배수) */
+}
+
+/* 출처 문구: 16px 통일 */
+.lyric-source {
+    font-size: clamp(12px, 0.83vw, 16px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* 하단 양옆 흰 선 + 아이콘 영역 (.section-title과 동일 선 길이) */
+.footer-bottom {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3.12vw, 60px);
+}
+
+.footer-bottom::before,
+.footer-bottom::after {
+    content: "";
+    width: clamp(80px, 27.86vw, 535px);
+    height: 2px;
+    background-color: #FFF;
+}
+
+.footer-icons {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.29vw, 44px);
+    /* 1920px 기준 44px (4의 배수) */
+}
+
+.footer-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(22px, 1.66vw, 32px);
+    /* 30px -> 32px (4의 배수) */
+    height: clamp(22px, 1.66vw, 32px);
+    color: #FFF;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-icons a:hover {
+    transform: scale(1.15);
+    opacity: 0.8;
+}
+
+.footer-icons svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 2. 메인보드와 라인업 사이 정중앙 여백 박스 (기존 160px 간격을 그대로 차지) */
+.scroll-divider {
+    width: 100%;
+    height: clamp(80px, 8.33vw, 160px);
+    /* 기존 margin-bottom과 똑같은 높이 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+
+/* 3. 화살표 스타일 (position: absolute 제거 -> 완벽한 정중앙 고정) */
+.scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    text-decoration: none;
+    animation: floatArrow 1.8s ease-in-out infinite;
+    transition: color 0.3s ease;
+}
+
+.scroll-arrow:hover {
+    color: #334FA1;
+}
+
+.scroll-arrow svg {
+    width: clamp(28px, 2.5vw, 48px);
+    height: clamp(28px, 2.5vw, 48px);
+    display: block;
+}
+
+@keyframes floatArrow {
+
+    0%,
+    100% {
+        transform: translateY(-6px);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+
+.mobile-header-btn {
+    display: none;
+}
+
+
+/* =========================================================
+   1. 태블릿 반응형 (64em = 1024px 이하) - 전체 통합 완성본
+========================================================= */
+@media (max-width: 64em) {
+    section {
+        scroll-margin-top: 6.25em;
+    }
+
+    /* 헤더 */
+    .header {
+        height: 5.625em;
+    }
+
+    .logo {
+        height: 3.75em;
+    }
+
+    /* 메인보드 */
+    .mainboard {
+        padding-top: 5.625em;
+    }
+
+    .mainbox {
+        gap: 1.25em;
+    }
+
+    .downbox {
+        padding: 1.5em 2em;
+    }
+
+    /* 라인업: 좌측 멤버(위쪽 시작) + 우측 하단 뮤직박스 */
+    .lineup-stage {
+        height: 45em;
+    }
+
+    .lineup-body {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-top: 3em;
+        padding-bottom: 3em;
+    }
+
+    .member-box h3 {
+        margin-bottom: 2.5em;
+    }
+
+    .member-box ul {
+        gap: 1.5em;
+    }
+
+    .music-box {
+        align-self: flex-end;
+        align-items: flex-end;
+    }
+
+    /* 트랙리스트: 행간 여유 확보 */
+    .tab-row {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1em 1.5em;
+    }
+
+    .album-panel {
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5em;
+    }
+
+    .album-cover {
+        width: 100%;
+        max-width: 32.5em;
+    }
+
+    .album-info {
+        width: 100%;
+    }
+
+    .song-list {
+        row-gap: 1.25em;
+    }
+
+    .song-list li {
+        line-height: 1.4;
+    }
+
+    /* 히스토리: 강제 줄바꿈 숨김 + BREAKTHROUGH 3단 구도 & 오디오 바 확장 */
+    .history-row {
+        gap: 2em;
+    }
+
+    .history-row h3 br {
+        display: none;
+    }
+
+    .history-text-box {
+        padding-top: 2.5em;
+        padding-bottom: 1em;
+    }
+
+    .history-row.center-type {
+        flex-direction: row;
+        align-items: center;
+        gap: 1em;
+    }
+
+    .history-row.center-type .big-photo {
+        width: 36%;
+        max-width: 22em;
+        flex-shrink: 0;
+    }
+
+    .history-row.center-type .big-photo img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.05;
+        object-fit: cover;
+    }
+
+    .history-row.center-type .big-photo h3 {
+        word-break: keep-all;
+    }
+
+    .history-row.center-type .music-box,
+    .history-row.center-type .music-box.reverse {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.625em;
+    }
+
+    .history-row.center-type .music-info {
+        width: 100%;
+    }
+
+    .history-row.center-type .side-audio:last-child .music-box {
+        align-items: flex-end;
+    }
+
+    .history-row.center-type .side-audio:last-child .music-info {
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .side-audio {
+        padding-bottom: 5em;
+    }
+
+    .side-audio .mini-cover {
+        width: 5.5em;
+        height: 5.5em;
+    }
+
+    .side-audio .music-info .album-name {
+        font-size: 1.25em;
+    }
+
+    .side-audio .track-name {
+        font-size: 0.9375em;
+    }
+
+    .side-audio .custom-audio {
+        width: 100%;
+        max-width: 16em;
+        /* 256px (4의 배수) */
+        height: 2.25em;
+    }
+
+    /* 메시지: 따옴표·출처 중앙 정렬 & 본문 좌측 정렬 */
+    .message-overlay {
+        padding: 2.5em 3em;
+        align-items: flex-start;
+    }
+
+    .message-quote-box {
+        width: 100%;
+        max-width: 27rem;
+        text-align: center;
+        margin-bottom: 1.5em;
+    }
+
+    .message-quote-box .quote-mark {
+        width: 100%;
+        text-align: center;
+    }
+
+    .message-quote-box h3 {
+        font-size: 1.125em;
+        line-height: 1.7;
+    }
+
+    .message-overlay h1 {
+        width: fit-content;
+        text-align: left;
+        font-size: 1.75em;
+        white-space: nowrap;
+        margin-bottom: 1em;
+    }
+
+    .message-overlay h4 {
+        width: 100%;
+        max-width: 27rem;
+        text-align: center;
+        font-size: 0.8125em;
+    }
+
+    /* 푸터 양옆 흰 선 유동 전환 */
+    .footer-bottom::before,
+    .footer-bottom::after {
+        width: auto;
+        flex: 1;
+    }
+}
+
+/* =========================================================
+   2. 모바일 반응형 (48em = 768px 이하)
+========================================================= */
+@media (max-width: 48em) {
+    section {
+        scroll-margin-top: 5em;
+        /* 80px */
+    }
+
+    /* [모바일 헤더] 좌측 메뉴 유지 + 우측 아이콘 숨김 + '더 알아보기' 미니 버튼 배치 */
+    .header {
+        height: 4.5em;
+        /* 72px */
+    }
+
+    .menu ul {
+        gap: 1.25em;
+        /* 기존 0.75em(12px) -> 1.25em(20px)으로 간격 확대 */
+    }
+
+    .menu li {
+        font-size: 0.875em;
+        /* 기존 0.875em(14px) -> 0.9375em(15px)으로 살짝 키움 */
+    }
+
+    .menu a {
+        padding: 0.5em 0.25em;
+        /* 위아래 터치 영역(8px) 확보해 손가락으로 누르기 쉽게 보완 */
+    }
+
+    .logo {
+        height: 2.25em;
+        /* 36px */
+    }
+
+    /* 우측 SNS 아이콘 6개는 모바일에서 숨김 (하단 푸터에 이미 있으므로 깔끔하게 정리) */
+    .icon {
+        display: none;
+    }
+
+    /* 우측 자리에 '더 알아보기' 컴팩트 버튼 표시 */
+    .mobile-header-btn {
+        justify-self: end;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #334FA1;
+        color: #FFF;
+        font-size: 0.75em;
+        /* 12px */
+        font-weight: 700;
+        padding: 0.5em 0.875em;
+        /* 8px 14px */
+        border-radius: 3em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .mobile-header-btn:hover {
+        background-color: #FFF;
+        color: #334FA1;
+    }
+
+    /* 메인보드: 이미지 아래로 텍스트 분리 */
+    .mainboard {
+        padding-top: 4.5em;
+        /* 고정 헤더 높이(72px) */
+    }
+
+    /* 모바일에서도 오버레이 텍스트가 여유 있게 들어가도록 세로 높이 확보 */
+    .mainimage {
+        width: 100%;
+        height: 28em;
+        /* 448px: 사진이 찌그러지지 않으면서 텍스트 공간 확보 */
+        object-fit: cover;
+        object-position: 40% center;
+        display: block;
+    }
+
+    /* PC/태블릿과 동일하게 이미지 하단 끝선에 딱 붙임 */
+    .mainbox {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: transparent;
+        padding-top: 0;
+        gap: 1em;
+        /* 16px: 제목과 파란 박스 사이 간격 */
+    }
+
+    .top-row {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 0.75em;
+    }
+
+    .mainboard h2 {
+        font-size: 1.375em;
+        /* 22px: 열도를 넘어 세계로. */
+        margin-bottom: 0.25em;
+    }
+
+    .mainboard h1 {
+        font-size: 2.75em;
+        /* 44px: ONE OK ROCK (한 줄에 깔끔하게 들어오는 크기) */
+        white-space: nowrap;
+    }
+
+    .mainboard .btn {
+        display: none;
+        /* 헤더에 이미 '더 알아보기' 버튼이 있으므로 중복 숨김 */
+    }
+
+    /* 파란색 인용구 박스: 이미지 하단에 딱 밀착 */
+    .downbox {
+        padding: 1.25em 1.5em;
+        /* 20px 24px */
+    }
+
+    .downbox .jp {
+        font-size: 1.3em;
+        /* 18px */
+        margin-bottom: 0.8em;
+    }
+
+    .downbox .ko,
+    .downbox .mc {
+        font-size: 0.9em;
+        line-height: 1.15em;
+        /* 13px */
+    }
+
+    .lineup-stage {
+        height: 32em;
+        /* 기존 42.5em(680px) -> 32em(512px)으로 축소해 가로 인물 비율 확보 */
+    }
+
+    /* 1. 기본 단체 사진 초점 */
+    .lineup img.default {
+        object-position: 40% center;
+        /* 필요시 35%~65% 사이로 조절 */
+    }
+
+    /* 2. Taka 개별 초점 */
+    .lineup img.taka {
+        object-position: 60% center;
+    }
+
+    /* 3. Toru 개별 초점 */
+    .lineup img.toru {
+        object-position: 55% center;
+    }
+
+    /* 4. Ryota 개별 초점 */
+    .lineup img.ryota {
+        object-position: 55% center;
+    }
+
+    /* 5. Tomoya 개별 초점 */
+    .lineup img.tomoya {
+        object-position: 45% center;
+    }
+
+    .lineup-body {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: stretch;
+        /* 양쪽 박스가 전체 높이를 쓰도록 stretch 설정 */
+        padding-top: 2em;
+        padding-bottom: 2em;
+    }
+
+    .member-box {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .member-box h3 {
+        font-size: 2.4em;
+        margin-bottom: 0;
+        /* ul의 margin: auto 0 이 정중앙을 잡도록 기존 여백 제거 */
+    }
+
+    .member-box ul {
+        margin: auto 0;
+        /* ★ 남은 세로 공간의 정중앙에 멤버 이름만 딱 고정 */
+        gap: 1.5em;
+    }
+
+    .member-box .name {
+        font-size: 2em;
+        /* 32px */
+    }
+
+    .member-box .role {
+        font-size: 1em;
+        /* 16px */
+    }
+
+    .member-box li:hover {
+        transform: translateX(0.75em);
+    }
+
+    .music-box {
+        align-self: flex-end;
+        align-items: flex-end;
+    }
+
+    .album-name {
+        font-size: 1.25em;
+        /* 20px */
+    }
+
+    .track-name {
+        font-size: 0.9375em;
+        /* 15px */
+        margin-bottom: 0.5em;
+    }
+
+    .custom-audio {
+        width: 11em;
+        /* 176px */
+        height: 2em;
+        /* 32px */
+        margin-bottom: 0.5em;
+    }
+
+    .mv-link {
+        font-size: 0.75em;
+        /* 12px */
+    }
+
+    /* 트랙리스트: 1열 리스트 전환 */
+    .song-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875em;
+        /* 14px */
+    }
+
+    .song-list li {
+        font-size: 1.125em;
+        /* 18px */
+    }
+
+    .song-list li.long-track {
+        position: static;
+        width: 100%;
+    }
+
+    .history-row {
+        flex-direction: column;
+        gap: 1.5em;
+        /* 24px */
+    }
+
+    /* BEYOND THE LIMITS: 사진이 먼저 나오고 본문·오디오가 아래로 오도록 반전 */
+    .history-row.beyond-type {
+        flex-direction: column-reverse;
+        gap: 1.5em;
+    }
+
+    .big-photo {
+        width: 100%;
+    }
+
+    .big-photo img,
+    .history-row.center-type .big-photo img {
+        width: 100%;
+        height: 17.5em;
+        /* 280px */
+        aspect-ratio: auto;
+        object-fit: cover;
+    }
+
+    /* 1구역(THE BEGINNING) 본문 기본 좌측 정렬 */
+    .history-text-box {
+        padding-top: 0;
+        padding-bottom: 0;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1.5em;
+    }
+
+    /* 5구역(BEYOND THE LIMITS) 소제목 & 본문 우측 정렬 + 본문 먼저 -> 오디오 박스 아래로 배치 */
+    .era-title.right,
+    .history-row.beyond-type .big-photo .photo-caption {
+        text-align: right;
+    }
+
+    .history-row.beyond-type .history-text-box {
+        padding-top: 0;
+        padding-bottom: 0;
+        align-items: flex-end;
+        text-align: right;
+        gap: 1.5em;
+    }
+
+    /* ★ BEYOND THE LIMITS 안에서도 본문(h3)이 먼저 나오고 오디오 박스가 그 아래로 배치 */
+    .history-row.beyond-type .history-text-box h3 {
+        order: 1;
+    }
+
+    .history-row.beyond-type .music-box {
+        order: 2;
+        width: auto;
+        flex-direction: row-reverse;
+        align-self: flex-end;
+        gap: 0.75em;
+    }
+
+    /* 3구역(BREAKTHROUGH): 맨 위 사진+본문 -> 그 아래 좌측 오디오 -> 우측 리버스 오디오 */
+    .history-row.center-type {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5em;
+    }
+
+    .history-row.center-type .big-photo {
+        order: 1;
+        width: 100%;
+        max-width: none;
+    }
+
+    .era-title.middle,
+    .history-row.center-type .big-photo .photo-caption,
+    .history-row.center-type .big-photo h3 {
+        text-align: center;
+    }
+
+    .history-row.center-type .side-audio:first-child {
+        order: 2;
+        width: 100%;
+        padding-bottom: 0;
+        align-items: flex-start;
+    }
+
+    .history-row.center-type .side-audio:last-child {
+        order: 3;
+        width: 100%;
+        padding-bottom: 0;
+        align-items: flex-end;
+    }
+
+    /* 오디오 카드 공통 스타일 */
+    .history-section .music-box,
+    .history-row.center-type .music-box {
+        width: auto;
+        flex-direction: row;
+        align-self: flex-start;
+        gap: 0.75em;
+    }
+
+    .history-row.center-type .music-box.reverse {
+        width: auto;
+        flex-direction: row-reverse;
+        align-self: flex-end;
+    }
+
+    .history-row.center-type .side-audio:last-child .music-info {
+        width: auto;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .mini-cover,
+    .side-audio .mini-cover {
+        width: 6.25em;
+        /* 100px */
+        height: 6.25em;
+    }
+
+    .music-info .album-name,
+    .side-audio .music-info .album-name {
+        font-size: 1.25em;
+        /* 20px */
+    }
+
+    .track-name,
+    .side-audio .track-name {
+        font-size: 0.875em;
+        /* 14px */
+    }
+
+    .custom-audio,
+    .side-audio .custom-audio,
+    .history-row.center-type .custom-audio {
+        width: 11.5em;
+        /* 184px: 모든 오디오 바 길이 동일하게 고정 */
+        max-width: none;
+        height: 2em;
+    }
+
+    /* 중간 3장 사진 띠: 세로 1열 */
+    .photo-3-grid {
+        flex-direction: column;
+        gap: 0.75em;
+    }
+
+    .photo-3-grid img {
+        width: 100%;
+        height: 13.75em;
+        /* 220px */
+    }
+
+    /* 첫 번째 3단 사진 출처 캡션 중앙 정렬 */
+    .container>.photo-strip-wrap:nth-of-type(2) .photo-caption,
+    .container>.photo-strip-wrap:nth-of-type(2) .photo-caption.right {
+        text-align: center;
+    }
+
+    .message-overlay {
+        position: static;
+        background-color: #000;
+        padding: 2.5em 1.5em;
+        /* 40px 24px */
+        align-items: center;
+        text-align: center;
+    }
+
+    .message-quote-box {
+        width: 100%;
+        max-width: 24rem;
+        text-align: center;
+        margin-bottom: 1.5em;
+    }
+
+    .message-quote-box .quote-mark {
+        width: 100%;
+        text-align: center;
+    }
+
+    .message-quote-box h3 {
+        font-size: 1em;
+        /* 16px */
+        line-height: 1.7;
+    }
+
+    /* 핵심 문구 정중앙 정렬 */
+    .message-overlay h1 {
+        width: 100%;
+        max-width: 24rem;
+        text-align: center;
+        font-size: 1.375em;
+        /* 22px: 모바일 한 줄에 예쁘게 들어오는 크기 */
+        white-space: normal;
+        line-height: 1.35;
+        margin-bottom: 1em;
+    }
+
+    /* 출처 문구 정중앙 정렬 */
+    .message-overlay h4 {
+        width: 100%;
+        max-width: 24rem;
+        text-align: center;
+        font-size: 0.8125em;
+        font-weight: 300;
+        /* 13px */
+    }
+
+    .lyric-line,
+    .lyric-dots {
+        margin-bottom: 2.5em;
+        /* 40px */
+    }
+
+    .footer-bottom {
+        gap: 1em;
+        /* 16px: 양옆 선과 아이콘 사이 간격 */
+    }
+
+    .footer-icons {
+        gap: 0.8em;
+        /* 14px: 6개 아이콘 사이 간격 축소 */
+    }
+
+    .footer-icons a {
+        width: 1em;
+        /* 18px: 아이콘 크기 축소 (기존 24px -> 18px) */
+        height: 1.125em;
+    }
+}
